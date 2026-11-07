@@ -1,7 +1,6 @@
 import Foundation
 import HealthKit
 import RoundWhiteDiscKit
-import LoopAlgorithm
 import LoopKit
 import os.log
 import UIKit
@@ -846,7 +845,7 @@ public final class LibreLoopCGMManager: CGMManager {
         }
     }
 
-    public func delete(completion: @escaping () -> Void) {
+    public func delete() async {
         // The central is shared and outlives this manager, so a deleted manager
         // must stop driving it — otherwise its event listener + reconnect loop
         // keep issuing connect/scan on the shared central and fight whatever
@@ -875,8 +874,8 @@ public final class LibreLoopCGMManager: CGMManager {
         }
         // Retract while the delegate reference is still good: notifying it
         // releases this manager.
-        retractAllAlerts()
-        notifyDelegateOfDeletion(completion: completion)
+        await retractAllAlertsAsync()
+        await cgmManagerDelegate?.cgmManagerWantsDeletion(self)
     }
 }
 

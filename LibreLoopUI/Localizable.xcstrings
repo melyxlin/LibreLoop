@@ -63,12 +63,12 @@
       "comment" : "Lifecycle bar detail: awaiting first reading after pairing",
       "extractionState" : "manual"
     },
-    "BLE PIN" : {
-      "comment" : "BLE PIN row label",
-      "extractionState" : "manual"
-    },
     "Backfilled" : {
       "comment" : "Recent readings: backfilled reading marker",
+      "extractionState" : "manual"
+    },
+    "BLE PIN" : {
+      "comment" : "BLE PIN row label",
       "extractionState" : "manual"
     },
     "Bluetooth" : {
@@ -304,6 +304,12 @@
     "Let the area air-dry completely before applying." : {
       "comment" : "Apply-sensor help step 2 note",
       "extractionState" : "manual"
+    },
+    "LibreLoop is not an Abbott product. It is independent open-source software, not made, endorsed or supported by Abbott. Please don't contact Abbott about it." : {
+      "comment" : "Short non-affiliation notice shown during sensor setup"
+    },
+    "LibreLoop is not an Abbott product. It is independent, community-developed open-source software, and is not made, affiliated with, endorsed, sponsored, reviewed or supported by Abbott Laboratories, Abbott Diabetes Care or any of their affiliates. FreeStyle Libre is a trademark of Abbott, used here only to say which sensors LibreLoop works with. Abbott does not provide support for LibreLoop, so please don't contact them about it." : {
+      "comment" : "Full non-affiliation notice shown in the CGM settings screen"
     },
     "lifeCount" : {
       "comment" : "A dot on a line graph.",

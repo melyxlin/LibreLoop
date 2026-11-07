@@ -169,12 +169,11 @@ final class LibreLoopUICoordinator: UINavigationController, CGMManagerOnboarding
             // `delete` runs the manager's teardown and notifies the delegate
             // itself; `notifyDelegateOfDeletion` alone skips the teardown.
             deleteCGM: { [weak self] in
-                self?.cgmManager?.delete {
-                    DispatchQueue.main.async {
-                        guard let self = self else { return }
-                        self.completionDelegate?.completionNotifyingDidComplete(self)
-                        self.dismiss(animated: true)
-                    }
+                Task { @MainActor [weak self] in
+                    guard let self, let manager = self.cgmManager else { return }
+                    await manager.delete()
+                    self.completionDelegate?.completionNotifyingDidComplete(self)
+                    self.dismiss(animated: true)
                 }
             }
         )

@@ -1,7 +1,6 @@
 import Foundation
 import HealthKit
 import RoundWhiteDiscKit
-import LoopAlgorithm
 import LoopKit
 import os.log
 
@@ -49,16 +48,20 @@ extension LibreLoopCGMManager {
 
     /// Captures the delegate strongly so the retraction still lands if this
     /// manager is released immediately afterwards.
-    func retractAllAlerts() {
+    func retractAllAlertsAsync() async {
         let delegate = cgmManagerDelegate
         let identifiers = Self.allAlertIdentifiers.map {
             Alert.Identifier(managerIdentifier: pluginIdentifier, alertIdentifier: $0)
         }
         llog("alerts: retracting \(identifiers.count) identifier(s)")
+        for identifier in identifiers {
+            await delegate?.retractAlert(identifier: identifier)
+        }
+    }
+
+    func retractAllAlerts() {
         Task {
-            for identifier in identifiers {
-                await delegate?.retractAlert(identifier: identifier)
-            }
+            await retractAllAlertsAsync()
         }
     }
 
