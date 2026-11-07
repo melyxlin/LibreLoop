@@ -359,7 +359,7 @@ public final class LibreLoopCGMManager: CGMManager {
         recentSamples = []
         hasIssuedReScanAlert = false
         lastSensorAttention = nil
-        retractAllAlerts()
+        Task { await retractAllAlerts() }
         // Emit .sensorEnd before we blank state so the event's
         // deviceIdentifier still resolves to the session that's ending.
         // Matches the .sensorStart we emitted at pairing time so Loop's
@@ -391,6 +391,9 @@ public final class LibreLoopCGMManager: CGMManager {
         blank.expiryAlertsScheduledForActivatedAt = nil
         blank.reportedSensorIssue = nil
         blank.sensorEndRecorded = false
+        blank.sensorNeedsReplacement = false
+        blank.sensorEndedNormally = false
+        blank.alertedSensorEvent = nil
         setState(blank)
     }
 
@@ -864,6 +867,7 @@ public final class LibreLoopCGMManager: CGMManager {
         eventListenerTask = nil
         // Drop the live monitor and its BLE link so no session of ours lingers
         // on the shared central to collide with a future re-add's handshake.
+        monitor?.stop()
         monitor = nil
         if scannerWasInitialized {
             scanner.stopScan()
@@ -872,9 +876,9 @@ public final class LibreLoopCGMManager: CGMManager {
                 scanner.cancelConnection(peripheral)
             }
         }
-        // Retract while the delegate reference is still good: notifying it
-        // releases this manager.
-        await retractAllAlertsAsync()
+        // Retract while the delegate reference is still good:
+        // notifying it releases this manager.
+        await retractAllAlerts()
         await cgmManagerDelegate?.cgmManagerWantsDeletion(self)
     }
 }
