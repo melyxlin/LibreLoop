@@ -116,6 +116,9 @@
       "comment" : "Sensor failure alert body",
       "extractionState" : "manual"
     },
+    "Your FreeStyle Libre 3 sensor reported a problem but is still sending readings. Loop will tell you if it stops working." : {
+      "comment" : "Sensor check alert body (error code from an active sensor)"
+    },
     "Your FreeStyle Libre 3 sensor session has ended. Replace it to resume CGM readings." : {
       "comment" : "Sensor ended alert body",
       "extractionState" : "manual"
